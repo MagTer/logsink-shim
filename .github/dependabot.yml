@@ -4,8 +4,27 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # One pull request per run for the version updates of all actions, so a person merges one
+    # instead of one per action. A person merges it: no workflow here merges a pull request, and a
+    # green `test` shows only that the actions that job uses still run. No check on the pull
+    # request runs the new pins of docker/login-action and docker/build-push-action, used in
+    # release.yml's job that runs on a version tag and holds packages: write; or of
+    # actions/setup-node and anthropics/claude-code-action in agent-review.yml, which runs as the
+    # default branch has it and whose job holds a secret (agent-config:DEPENDENCY-UPDATES-D8).
+    groups:
+      actions:
+        patterns: ["*"]
+    # A release is proposed once it is 7 days old, so one pulled before then never arrives.
+    # 7 was chosen by hand, not measured; with no cooldown GitHub waits 3 days. GitHub Actions
+    # takes only default-days, not the semver-* keys. The wait and the group above are for version
+    # updates, not security updates (GitHub's "Dependabot options reference", read 2026-12-27).
+    cooldown:
+      default-days: 7
     # Patch and minor only. Major bumps are a deliberate change: the first run opened 33
-    # at once, and a bot's PR meets the review as a failure (operator, 2026-11-07).
+    # at once (operator, 2026-11-07). The other reason given then, that a bot's PR meets
+    # the review as a failure, no longer holds for a pin bump: without `dependabot_pins`
+    # in `.agent-config.json`, agent-review.yml passes it without the model and a person
+    # merges it.
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
