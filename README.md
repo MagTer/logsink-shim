@@ -72,3 +72,5 @@ Releases: push a `v*` tag → GitHub Actions runs tests and pushes
 Changes reach `main` through a pull request. `ruff check .`, `pytest` and the model review run on
 every PR, and a draft is not reviewed until it is marked ready. A `v*` tag publishes the image, so tag a commit that is
 already on `main`.
+
+<!-- Trial of the code scanning rule: a documentation-only change. Not for merging. -->
