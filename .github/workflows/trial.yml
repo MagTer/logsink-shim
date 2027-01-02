@@ -1,0 +1,9 @@
+# Throwaway: runs only by hand. To see the code scanning rule on its own. Not for merging.
+name: trial
+on:
+  workflow_dispatch:
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hello
