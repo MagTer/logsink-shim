@@ -13,6 +13,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=8",
+    "ruff==0.15.21",
 ]
 
 [build-system]
@@ -24,3 +25,12 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+
+# Security rules only (flake8-bandit): no formatting and no other rule set.
+[tool.ruff.lint]
+select = ["S"]
+
+[tool.ruff.lint.per-file-ignores]
+# S101: a pytest test states its checks with assert, and the Dockerfile copies no
+# test file into the image.
+"tests/test_*.py" = ["S101"]
